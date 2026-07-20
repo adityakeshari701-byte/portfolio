@@ -1,0 +1,1164 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Glam Bar — Premium Hair Studio & RootRx Clinic</title>
+  <meta name="description"
+    content="The Glam Bar is the premium hair studio redefining how you look and feel. Book styles, explore trends, and get expert scalp & hair consultancy from certified dermatologists at RootRx Clinic." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400&family=Outfit:wght@100;300;400;600;700;900&family=Space+Grotesk:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+  <!-- CURSOR -->
+  <div id="cursor" class="cursor"></div>
+  <div id="cursor-trail" class="cursor-trail"></div>
+
+  <!-- PARTICLES -->
+  <canvas id="particles-canvas"></canvas>
+
+  <!-- NAVBAR -->
+  <nav id="navbar" class="navbar">
+    <div class="nav-inner">
+      <a href="#hero" class="nav-logo">The Glam Bar<span class="logo-dot">.</span></a>
+      <ul class="nav-links">
+        <li><a href="#services" class="nav-link">Services</a></li>
+        <li><a href="#styles" class="nav-link">Women's</a></li>
+        <li><a href="#mens" class="nav-link">Men's</a></li>
+        <li><a href="prices.html" class="nav-link">Pricing</a></li>
+        <li><a href="#rootrx" class="nav-link">RootRx Clinic</a></li>
+        <li><a href="#testimonials" class="nav-link">Vibes</a></li>
+      </ul>
+      <button class="btn-book-nav" id="btn-book-nav" onclick="openBookingModal()">Book Now ✦</button>
+      <button class="hamburger" id="hamburger" aria-label="Open menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+    <div class="mobile-menu" id="mobile-menu">
+      <a href="#services" onclick="closeMobileMenu()">Services</a>
+      <a href="#styles" onclick="closeMobileMenu()">Women's</a>
+      <a href="#mens" onclick="closeMobileMenu()">Men's</a>
+      <a href="prices.html">Pricing</a>
+      <a href="#rootrx" onclick="closeMobileMenu()">RootRx Clinic</a>
+      <a href="#testimonials" onclick="closeMobileMenu()">Vibes</a>
+      <button onclick="openBookingModal();closeMobileMenu()">Book Now ✦</button>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section id="hero" class="hero">
+    <canvas id="hair-canvas" class="hair-canvas" aria-hidden="true"></canvas>
+    <div class="hero-bg-glow glow-1"></div>
+    <div class="hero-bg-glow glow-2"></div>
+    <div class="hero-bg-glow glow-3"></div>
+    <div class="hero-content">
+      <div class="hero-badge">
+        <span class="badge-dot"></span>
+        Where Luxury Meets Hair Science
+      </div>
+      <h1 class="hero-title">
+        <span class="title-line line-1">Elevate Your</span>
+        <span class="title-line line-2"><span class="gradient-text">Signature</span></span>
+        <span class="title-line line-3"><span class="underline-text">Look.</span></span>
+      </h1>
+      <p class="hero-sub">
+        Where couture-level styling meets science-backed scalp care.<br />
+        Because extraordinary hair deserves an extraordinary studio.
+      </p>
+      <div class="hero-actions">
+        <button class="btn-primary" onclick="openBookingModal()">
+          <span>Book a Session</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M5 12h14M12 5l7 7-7 7" />
+          </svg>
+        </button>
+        <a href="#rootrx" class="btn-secondary">
+          <span>🩺 See RootRx Clinic</span>
+        </a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat-item">
+          <span class="stat-num" data-target="12000">0</span><span class="stat-k">K+</span>
+          <span class="stat-label">Happy Clients</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-item">
+          <span class="stat-num" data-target="98">0</span><span class="stat-k">%</span>
+          <span class="stat-label">Satisfaction</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-item">
+          <span class="stat-num" data-target="50">0</span><span class="stat-k">+</span>
+          <span class="stat-label">Expert Stylists</span>
+        </div>
+      </div>
+    </div>
+    <div class="hero-image-wrap">
+      <div class="hero-img-glow"></div>
+      <img src="/strandz/40040d99-307a-4ab7-bc59-2e83f9b74d02.png" alt="Stylish hair model" class="hero-img" />
+      <div class="hero-float-card card-1">
+        <span class="float-icon">✂️</span>
+        <span>Signature Cut</span>
+      </div>
+      <div class="hero-float-card card-2">
+        <span class="float-icon">⭐</span>
+        <span>Rated #1 Studio</span>
+      </div>
+    </div>
+    <div class="scroll-indicator">
+      <div class="scroll-dot"></div>
+    </div>
+  </section>
+
+  <!-- MARQUEE -->
+  <div class="marquee-wrapper">
+    <div class="marquee-track">
+      <span>✦ Balayage</span><span>✦ Keratin Treat</span><span>✦ Scalp Analysis</span><span>✦ Color Gloss</span><span>✦
+        Hair Botox</span><span>✦ RootRx Consult</span><span>✦ Silk Press</span><span>✦ Trichology</span><span>✦
+        Glazing</span><span>✦ Bond Repair</span><span>✦ PRP Therapy</span><span>✦ Olaplex</span>
+      <span>✦ Balayage</span><span>✦ Keratin Treat</span><span>✦ Scalp Analysis</span><span>✦ Color Gloss</span><span>✦
+        Hair Botox</span><span>✦ RootRx Consult</span><span>✦ Silk Press</span><span>✦ Trichology</span><span>✦
+        Glazing</span><span>✦ Bond Repair</span><span>✦ PRP Therapy</span><span>✦ Olaplex</span>
+    </div>
+  </div>
+
+
+  <!-- SERVICES -->
+
+  <section id="services" class="services-section section-pad">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">What We Do</span>
+        <h2 class="section-title">Services That <span class="gradient-text">Hit Different</span></h2>
+        <p class="section-sub">No cap — these are the treatments everyone's talking about.</p>
+      </div>
+      <div class="services-grid">
+        <div class="service-card" data-delay="0">
+          <div class="service-icon">✂️</div>
+          <h3>Precision Cuts</h3>
+          <p>Bespoke cuts tailored to your bone structure, lifestyle & aesthetic. From wolf cuts to curly shags — we
+            slay.</p>
+          <span class="service-price">from ₹799</span>
+          <div class="service-hover-glow"></div>
+        </div>
+        <div class="service-card featured" data-delay="100">
+          <div class="service-badge-feat">Most Popular</div>
+          <div class="service-icon">🎨</div>
+          <h3>Color & Balayage</h3>
+          <p>Dimensional color, bleach & tone, lived-in balayage, bold fashion shades. Your hair, your palette.</p>
+          <span class="service-price">from ₹2,499</span>
+          <div class="service-hover-glow"></div>
+        </div>
+        <div class="service-card" data-delay="200">
+          <div class="service-icon">💆</div>
+          <h3>Scalp Therapy</h3>
+          <p>Deep-cleanse scalp treatments, detox masks, hydration rituals. Healthy roots = gorgeous strands.</p>
+          <span class="service-price">from ₹999</span>
+          <div class="service-hover-glow"></div>
+        </div>
+        <div class="service-card" data-delay="300">
+          <div class="service-icon">✨</div>
+          <h3>Keratin & Botox</h3>
+          <p>Frizz-free, glossy, smooth. Next-level smoothing treatments that last months, not days.</p>
+          <span class="service-price">from ₹3,999</span>
+          <div class="service-hover-glow"></div>
+        </div>
+        <div class="service-card" data-delay="400">
+          <div class="service-icon">🌊</div>
+          <h3>Bond Repair</h3>
+          <p>Olaplex, K18, custom bond-building rituals that revive damaged hair from the inside out.</p>
+          <span class="service-price">from ₹1,499</span>
+          <div class="service-hover-glow"></div>
+        </div>
+        <div class="service-card" data-delay="500">
+          <div class="service-icon">💅</div>
+          <h3>Styling & Glam</h3>
+          <p>Blowouts, curls, silk press, special occasion glam. Look camera-ready every single time.</p>
+          <span class="service-price">from ₹599</span>
+          <div class="service-hover-glow"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TRENDING STYLES -->
+  <section id="styles" class="styles-section section-pad">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Trending Now</span>
+        <h2 class="section-title">Styles That Are <span class="gradient-text">Eating</span></h2>
+        <p class="section-sub">Straight from the FYP to your chair. These are the cuts breaking the internet.</p>
+      </div>
+
+      <!-- Thumbnail Pill Grid -->
+      <div class="styles-thumb-grid">
+        <div class="style-thumb active" data-style="wolf">
+          <div class="style-thumb-img-wrap">
+            <img src="/strandz/barsha_3.png" alt="Wolf Cut" />
+            <div class="style-thumb-overlay"></div>
+          </div>
+          <span>Wolf Cut</span>
+        </div>
+        <div class="style-thumb" data-style="coquette">
+          <div class="style-thumb-img-wrap">
+            <img src="/strandz/img_2.png" alt="Coquette Waves" />
+            <div class="style-thumb-overlay"></div>
+          </div>
+          <span>Coquette Waves</span>
+        </div>
+        <div class="style-thumb" data-style="bixie">
+          <div class="style-thumb-img-wrap">
+            <img src="/strandz/img_3.png" alt="Bixie Cut" />
+            <div class="style-thumb-overlay"></div>
+          </div>
+          <span>Bixie Cut</span>
+        </div>
+        <div class="style-thumb" data-style="curtain">
+          <div class="style-thumb-img-wrap">
+            <img src="/strandz/img_4.png" alt="Curtain Bangs" />
+            <div class="style-thumb-overlay"></div>
+          </div>
+          <span>Curtain Bangs</span>
+        </div>
+        <div class="style-thumb" data-style="butterfly">
+          <div class="style-thumb-img-wrap">
+            <img src="/strandz/img_5.png" alt="Butterfly Cut" />
+            <div class="style-thumb-overlay"></div>
+          </div>
+          <span>Butterfly Cut</span>
+        </div>
+        <div class="style-thumb" data-style="shag">
+          <div class="style-thumb-img-wrap">
+            <img src="/strandz/img_6.png" alt="Curly Shag" />
+            <div class="style-thumb-overlay"></div>
+          </div>
+          <span>Curly Shag</span>
+        </div>
+      </div>
+
+      <!-- Big Showcase Card -->
+      <div class="styles-showcase">
+        <div class="style-card-big">
+          <div class="style-big-inner">
+            <div class="style-big-info">
+              <span class="style-trend-badge">🔥 Trending</span>
+              <h3 id="style-name">Soft Layered Wolf Cut</h3>
+              <p id="style-desc">The ultimate "I woke up like this" energy. Layers, volume, and that effortless rocker
+                vibe — the wolf cut is the Gen Z crown jewel.</p>
+              <div class="style-tags" id="style-tags">
+                <span>#WolfCut</span><span>#LayeredHair</span><span>#RockerVibes</span>
+              </div>
+              <button class="btn-primary" onclick="openBookingModal()">Book This Look
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M5 12h14M12 5l7 7-7 7" />
+                </svg>
+              </button>
+            </div>
+            <div class="style-big-visual">
+              <div class="style-img-glow"></div>
+              <img id="style-photo" src="/strandz/barsha_3.png" alt="Wolf Cut hairstyle" class="style-photo" />
+              <div class="style-photo-badge" id="style-photo-badge">
+                <span class="badge-dot"></span>
+                <span id="style-photo-badge-text">Wolf Cut</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MEN'S SECTION -->
+  <section id="mens" class="mens-section section-pad">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">For The Guys</span>
+        <h2 class="section-title">Men's <span class="gradient-text">Cuts & Styles</span></h2>
+        <p class="section-sub">Because your hair is part of the fit. Explore our signature men's collection — clean,
+          bold, and built different.</p>
+      </div>
+
+      <!-- Gender Tab Toggle -->
+      <div class="gender-tabs">
+        <a href="#styles" class="gender-tab">
+          <span class="tab-icon">✦</span> Women's Styles
+        </a>
+        <div class="gender-tab active">
+          <span class="tab-icon">⚡</span> Men's Styles
+        </div>
+      </div>
+
+      <!-- Men's Style Cards Grid -->
+      <div class="mens-grid">
+
+        <!-- Fade Cut -->
+        <div class="mens-card reveal" data-delay="0">
+          <div class="mens-card-img-wrap">
+            <img src="/strandz/High_fade.png" alt="High Fade Cut" class="mens-card-img" />
+            <div class="mens-card-overlay"></div>
+            <span class="mens-popular-badge">🔥 Most Booked</span>
+            <div class="mens-card-hover-btn">
+              <button onclick="openBookingModal()">Book Now</button>
+            </div>
+          </div>
+          <div class="mens-card-info">
+            <div class="mens-card-header">
+              <div>
+                <h3>High Fade</h3>
+                <span class="mens-style-sub">Taper • Skin • Drop</span>
+              </div>
+              <span class="mens-price">₹699</span>
+            </div>
+            <p>Clean, sharp, and timeless. The high fade is the base of every great men's haircut — versatile enough to
+              pair with any top style.</p>
+            <div class="mens-tags">
+              <span>#HighFade</span><span>#TaperFade</span><span>#BarberVibes</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Textured Crop -->
+        <div class="mens-card reveal" data-delay="100">
+          <div class="mens-card-img-wrap">
+            <img src="/strandz/Textured_crop.png" alt="Textured Crop" class="mens-card-img" />
+            <div class="mens-card-overlay"></div>
+            <div class="mens-card-hover-btn">
+              <button onclick="openBookingModal()">Book Now</button>
+            </div>
+          </div>
+          <div class="mens-card-info">
+            <div class="mens-card-header">
+              <div>
+                <h3>Textured Crop</h3>
+                <span class="mens-style-sub">French Crop • Disconnected</span>
+              </div>
+              <span class="mens-price">₹799</span>
+            </div>
+            <p>The FYP favourite. A textured crop with a disconnected fade hits different — low maintenance, maximum
+              drip.</p>
+            <div class="mens-tags">
+              <span>#TexturedCrop</span><span>#FrenchCrop</span><span>#Disconnected</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Undercut -->
+        <div class="mens-card reveal" data-delay="200">
+          <div class="mens-card-img-wrap">
+            <img src="/strandz/Under_cut.png" alt="Undercut" class="mens-card-img" />
+            <div class="mens-card-overlay"></div>
+            <span class="mens-popular-badge" style="background:linear-gradient(135deg,#6ab0ff,#6affb0)">✦
+              Trending</span>
+            <div class="mens-card-hover-btn">
+              <button onclick="openBookingModal()">Book Now</button>
+            </div>
+          </div>
+          <div class="mens-card-info">
+            <div class="mens-card-header">
+              <div>
+                <h3>Undercut</h3>
+                <span class="mens-style-sub">Skin • Hard Part • Slick</span>
+              </div>
+              <span class="mens-price">₹849</span>
+            </div>
+            <p>Bold, edgy, and instantly recognisable. The undercut commands attention — shaved sides, statement top. No
+              in-between.</p>
+            <div class="mens-tags">
+              <span>#Undercut</span><span>#HardPart</span><span>#EdgeUp</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Quiff -->
+        <div class="mens-card reveal" data-delay="300">
+          <div class="mens-card-img-wrap">
+            <img src="/strandz/Mordern_Quiff.png" alt="Modern Quiff" class="mens-card-img" />
+            <div class="mens-card-overlay"></div>
+            <div class="mens-card-hover-btn">
+              <button onclick="openBookingModal()">Book Now</button>
+            </div>
+          </div>
+          <div class="mens-card-info">
+            <div class="mens-card-header">
+              <div>
+                <h3>Modern Quiff</h3>
+                <span class="mens-style-sub">Volume • Taper • Styled</span>
+              </div>
+              <span class="mens-price">₹899</span>
+            </div>
+            <p>The quiff grew up. Modern, polished, and effortlessly cool — it works for boardrooms and rooftop parties
+              equally well.</p>
+            <div class="mens-tags">
+              <span>#Quiff</span><span>#VolumeCut</span><span>#GentlemanVibes</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Buzz Cut -->
+        <div class="mens-card reveal" data-delay="400">
+          <div class="mens-card-img-wrap">
+            <img src="/strandz/Buzz_cut.png" alt="Buzz Cut" class="mens-card-img" />
+            <div class="mens-card-overlay"></div>
+            <div class="mens-card-hover-btn">
+              <button onclick="openBookingModal()">Book Now</button>
+            </div>
+          </div>
+          <div class="mens-card-info">
+            <div class="mens-card-header">
+              <div>
+                <h3>Buzz Cut</h3>
+                <span class="mens-style-sub">Induction • Crew • Shadow</span>
+              </div>
+              <span class="mens-price">₹499</span>
+            </div>
+            <p>Minimalist. No-nonsense. The buzz cut is the ultimate flex — when your bone structure does all the
+              talking.</p>
+            <div class="mens-tags">
+              <span>#BuzzCut</span><span>#Minimalist</span><span>#CrewCut</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Slick Back -->
+        <div class="mens-card reveal" data-delay="500">
+          <div class="mens-card-img-wrap">
+            <img src="/strandz/Slick_back.png" alt="Slick Back" class="mens-card-img" />
+            <div class="mens-card-overlay"></div>
+            <span class="mens-popular-badge" style="background:linear-gradient(135deg,#ffb06a,#ff6a6a)">👑
+              Premium</span>
+            <div class="mens-card-hover-btn">
+              <button onclick="openBookingModal()">Book Now</button>
+            </div>
+          </div>
+          <div class="mens-card-info">
+            <div class="mens-card-header">
+              <div>
+                <h3>Slick Back</h3>
+                <span class="mens-style-sub">Old Money • High Shine</span>
+              </div>
+              <span class="mens-price">₹999</span>
+            </div>
+            <p>Old money meets Gen Z swagger. The slick back is power, precision, and a whole lot of product — in the
+              best way possible.</p>
+            <div class="mens-tags">
+              <span>#SlickBack</span><span>#OldMoney</span><span>#HighGloss</span>
+            </div>
+          </div>
+        </div>
+
+      </div><!-- end mens-grid -->
+
+      <!-- Pricing Banner -->
+      <div class="mens-pricing-banner">
+        <div class="mpb-left">
+          <span class="mpb-icon">💈</span>
+          <div>
+            <strong>All-Inclusive Men's Grooming Bundle</strong>
+            <p>Cut + Beard + Scalp Massage + Styling</p>
+          </div>
+        </div>
+        <div class="mpb-right">
+          <div class="mpb-price">
+            <span class="mpb-original">₹2,499</span>
+            <span class="mpb-sale">₹1,499</span>
+          </div>
+          <button class="btn-primary" onclick="openBookingModal()">Grab the Deal ✦</button>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- NEGLECT SECTION (Moved before Doctor Consultancy) -->
+  <section class="neglect-section" id="neglect">
+    <div class="neglect-bg-grid"></div>
+    <div class="neglect-bg-scanline"></div>
+    <div class="neglect-bg-glow"></div>
+
+    <div class="container">
+      <div class="neglect-header">
+        <span class="neglect-tag">⚠️ Diagnostic Alert</span>
+        <h2 class="neglect-title">What Happens When You<br /><span class="neglect-gradient glitch-text"
+            data-text="Skip Hair Care">Skip Hair Care</span></h2>
+        <p class="neglect-sub">Your hair silently suffers every single day you ignore it. Here's the clinical truth.</p>
+      </div>
+
+      <div class="neglect-grid">
+        <div class="neglect-card nc-reveal" data-delay="0">
+          <div class="nc-scan-overlay"></div>
+          <div class="nc-icon-wrap"><span class="nc-icon nc-shake">🪱</span>
+            <div class="nc-glow"></div>
+          </div>
+          <div class="nc-content">
+            <h3 class="nc-title">Hair Fall <span class="nc-sev-label">Critical</span></h3>
+            <p class="nc-desc">Without scalp care, follicles weaken. You lose 150–300 strands daily — 3× above the
+              healthy limit.</p>
+            <div class="nc-bar-wrap">
+              <div class="nc-bar" data-sev="88"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="neglect-card nc-reveal" data-delay="80">
+          <div class="nc-scan-overlay"></div>
+          <div class="nc-icon-wrap"><span class="nc-icon nc-float">❄️</span>
+            <div class="nc-glow nc-glow-blue"></div>
+          </div>
+          <div class="nc-content">
+            <h3 class="nc-title">Chronic Dandruff <span class="nc-sev-label nc-sev-med">Moderate</span></h3>
+            <p class="nc-desc">Dead skin, oil, and fungi accumulate into persistent flaking that irritates the scalp and
+              becomes harder to treat.</p>
+            <div class="nc-bar-wrap">
+              <div class="nc-bar nc-bar-blue" data-sev="65"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="neglect-card nc-reveal" data-delay="160">
+          <div class="nc-scan-overlay"></div>
+          <div class="nc-icon-wrap"><span class="nc-icon nc-pulse">💔</span>
+            <div class="nc-glow nc-glow-gold"></div>
+          </div>
+          <div class="nc-content">
+            <h3 class="nc-title">Split Ends &amp; Breakage <span class="nc-sev-label nc-sev-med">Moderate</span></h3>
+            <p class="nc-desc">Dry, heat-damaged strands split at the tip and travel up the shaft — destroying months of
+              length in an instant.</p>
+            <div class="nc-bar-wrap">
+              <div class="nc-bar nc-bar-gold" data-sev="72"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="neglect-card nc-reveal" data-delay="240">
+          <div class="nc-scan-overlay"></div>
+          <div class="nc-icon-wrap"><span class="nc-icon nc-shake">🔥</span>
+            <div class="nc-glow"></div>
+          </div>
+          <div class="nc-content">
+            <h3 class="nc-title">Scalp Inflammation <span class="nc-sev-label">Critical</span></h3>
+            <p class="nc-desc">Neglected scalps become inflamed and prone to psoriasis or seborrheic dermatitis — both
+              painful and highly visible.</p>
+            <div class="nc-bar-wrap">
+              <div class="nc-bar" data-sev="92"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="neglect-card nc-reveal" data-delay="320">
+          <div class="nc-scan-overlay"></div>
+          <div class="nc-icon-wrap"><span class="nc-icon nc-float">💀</span>
+            <div class="nc-glow nc-glow-blue"></div>
+          </div>
+          <div class="nc-content">
+            <h3 class="nc-title">Dead, Lifeless Hair <span class="nc-sev-label nc-sev-med">Moderate</span></h3>
+            <p class="nc-desc">Without moisture and protein, hair loses cortex integrity — looks dull, feels rough, and
+              breaks at the slightest tension.</p>
+            <div class="nc-bar-wrap">
+              <div class="nc-bar nc-bar-blue" data-sev="80"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="neglect-card nc-reveal" data-delay="400">
+          <div class="nc-scan-overlay"></div>
+          <div class="nc-icon-wrap"><span class="nc-icon nc-pulse">👴</span>
+            <div class="nc-glow nc-glow-gold"></div>
+          </div>
+          <div class="nc-content">
+            <h3 class="nc-title">Premature Greying <span class="nc-sev-label nc-sev-low">Long-term</span></h3>
+            <p class="nc-desc">Chronic oxidative stress depletes melanin production — causing grey strands years ahead
+              of schedule.</p>
+            <div class="nc-bar-wrap">
+              <div class="nc-bar nc-bar-gold" data-sev="58"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="neglect-card nc-reveal" data-delay="480">
+          <div class="nc-scan-overlay"></div>
+          <div class="nc-icon-wrap"><span class="nc-icon nc-shake">🧯</span>
+            <div class="nc-glow"></div>
+          </div>
+          <div class="nc-content">
+            <h3 class="nc-title">Blocked Follicles <span class="nc-sev-label">Critical</span></h3>
+            <p class="nc-desc">Sebum, product buildup, and pollutants clog follicles — suffocating new hair growth
+              before it even begins.</p>
+            <div class="nc-bar-wrap">
+              <div class="nc-bar" data-sev="85"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="neglect-card nc-reveal" data-delay="560">
+          <div class="nc-scan-overlay"></div>
+          <div class="nc-icon-wrap"><span class="nc-icon nc-shake">⚡</span>
+            <div class="nc-glow nc-glow-blue"></div>
+          </div>
+          <div class="nc-content">
+            <h3 class="nc-title">Irreversible Thinning <span class="nc-sev-label">Critical</span></h3>
+            <p class="nc-desc">Once follicles miniaturise completely, no treatment can fully reverse it. Prevention is
+              the only real cure.</p>
+            <div class="nc-bar-wrap">
+              <div class="nc-bar" data-sev="95"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom CTA -->
+      <div class="neglect-cta-bar nc-reveal" data-delay="640">
+        <div class="ncta-text">
+          <span class="ncta-pulse-dot"></span>
+          Don't wait until the damage is done. <strong>Book a free clinical scalp assessment.</strong>
+        </div>
+        <button class="ncta-btn" onclick="openBookingModal()">Save My Hair →</button>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ROOTRX CLINIC -->
+  <section id="rootrx" class="rootrx-section section-pad">
+    <div class="rootrx-bg-glow"></div>
+    <div class="container">
+      <div class="rootrx-split">
+        <div class="rootrx-left">
+          <div class="rootrx-img-wrap">
+            <div class="rootrx-img-glow"></div>
+            <img src="/strandz/Doctor.png" alt="RootRx Hair Doctor" class="rootrx-img" />
+            <div class="rootrx-badge-float">
+              <span class="badge-icon">🩺</span>
+              <div>
+                <strong>Certified Trichologists</strong>
+                <small>Board-certified experts</small>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="rootrx-right">
+          <span class="section-tag">Doctor's Consultancy</span>
+          <div class="rootrx-logo-wrap">
+            <h2 class="rootrx-brand">ROOT<span class="rootrx-rx">Rx</span></h2>
+            <span class="rootrx-tagline">Clinic.</span>
+          </div>
+          <p class="rootrx-desc">
+            We go beyond the chair. <strong>RootRx Clinic</strong> is The Glam Bar's in-house medical wing where
+            certified
+            dermatologists and trichologists diagnose and treat hair loss, scalp disorders, and chronic hair concerns —
+            so your transformation is backed by actual science.
+          </p>
+          <div class="rootrx-features">
+            <div class="rootrx-feat">
+              <span class="feat-icon">🔬</span>
+              <div>
+                <strong>AI Scalp Analysis</strong>
+                <p>Advanced trichoscopy + AI diagnostics for precision scalp mapping</p>
+              </div>
+            </div>
+            <div class="rootrx-feat">
+              <span class="feat-icon">💊</span>
+              <div>
+                <strong>Personalised Rx Plans</strong>
+                <p>Custom treatment protocols — topicals, supplements & in-clinic procedures</p>
+              </div>
+            </div>
+            <div class="rootrx-feat">
+              <span class="feat-icon">📱</span>
+              <div>
+                <strong>Virtual Consultations</strong>
+                <p>Book an online session with our experts from anywhere, anytime</p>
+              </div>
+            </div>
+            <div class="rootrx-feat">
+              <span class="feat-icon">🧬</span>
+              <div>
+                <strong>Trichology Reports</strong>
+                <p>Detailed hair & scalp health reports with data-driven insights</p>
+              </div>
+            </div>
+          </div>
+          <div class="rootrx-actions">
+            <button class="btn-primary" onclick="openConsultModal()">
+              <span>Book Consultation</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M5 12h14M12 5l7 7-7 7" />
+              </svg>
+            </button>
+            <div class="rootrx-price-tag">
+              <span>Starting ₹499</span>
+              <small>First consult offer</small>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Doctors Grid -->
+      <div class="doctors-grid-wrap">
+        <h3 class="doctors-title">Meet Our <span class="gradient-text">Experts</span></h3>
+        <div class="doctors-grid">
+          <div class="doctor-card">
+            <div class="doctor-avatar" style="background: linear-gradient(135deg,#b06aff,#ff6ab0)">DR</div>
+            <strong>Dr. Riya Sharma</strong>
+            <span>MD Dermatology</span>
+            <span class="doc-exp">8 yrs exp</span>
+            <div class="doc-tags"><span>Hair Loss</span><span>Scalp</span></div>
+          </div>
+          <div class="doctor-card">
+            <div class="doctor-avatar" style="background: linear-gradient(135deg,#6ab0ff,#6affb0)">DK</div>
+            <strong>Dr. Karan Mehta</strong>
+            <span>Certified Trichologist</span>
+            <span class="doc-exp">12 yrs exp</span>
+            <div class="doc-tags"><span>Alopecia</span><span>PRP</span></div>
+          </div>
+          <div class="doctor-card">
+            <div class="doctor-avatar" style="background: linear-gradient(135deg,#ffb06a,#ff6a6a)">DL</div>
+            <strong>Dr. Lara Kapoor</strong>
+            <span>Cosmetic Dermatologist</span>
+            <span class="doc-exp">6 yrs exp</span>
+            <div class="doc-tags"><span>Nutrition</span><span>Hormonal</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS SLIDER -->
+  <section id="testimonials" class="testimonials-section section-pad">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Client Stories</span>
+        <h2 class="section-title">What Our <span class="gradient-text">Clients</span> Say</h2>
+        <p class="section-sub">Real transformations, real results — straight from our community.</p>
+      </div>
+
+      <!-- Slider Wrapper -->
+      <div class="testi-slider-outer">
+        <button class="testi-nav testi-prev" id="testi-prev" aria-label="Previous review">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <path d="M15 18l-6-6 6-6" />
+          </svg>
+        </button>
+        <div class="testi-track-wrap">
+          <div class="testi-track" id="testi-track">
+
+            <!-- Review 1 -->
+            <div class="testi-slide">
+              <div class="testi-card-new">
+                <div class="testi-quote-icon">❝</div>
+                <div class="testi-stars-new">★★★★</div>
+                <p class="testi-text">The Glam Bar literally saved my hair. The RootRx clinic identified a scalp
+                  condition no one else had caught. Now my hair is flourishing beyond belief — the personalized
+                  treatment plan changed everything.</p>
+                <div class="testi-author-new">
+                  <div class="testi-avatar-new" style="background:linear-gradient(135deg,#b06aff,#ff6ab0)">AP</div>
+                  <div class="testi-author-info">
+                    <strong>Aditi Patel</strong>
+                    <span>Color & Balayage Client · Mumbai</span>
+                    <div class="testi-service-tag">RootRx Clinic</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Review 2 -->
+            <div class="testi-slide">
+              <div class="testi-card-new">
+                <div class="testi-quote-icon">❝</div>
+                <div class="testi-stars-new">★★★★★</div>
+                <p class="testi-text">Got the wolf cut and balayage combo — I genuinely haven't stopped receiving
+                  compliments. The stylists understood my vision perfectly without even needing a mood board. Pure
+                  talent.</p>
+                <div class="testi-author-new">
+                  <div class="testi-avatar-new" style="background:linear-gradient(135deg,#6ab0ff,#6affb0)">ZK</div>
+                  <div class="testi-author-info">
+                    <strong>Zara Khan</strong>
+                    <span>Wolf Cut + Balayage · Delhi</span>
+                    <div class="testi-service-tag">Precision Cuts</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Review 3 -->
+            <div class="testi-slide">
+              <div class="testi-card-new">
+                <div class="testi-quote-icon">❝</div>
+                <div class="testi-stars-new">★★★★★</div>
+                <p class="testi-text">The AI scalp scan is incredible. It pinpointed exactly which zones were thinning
+                  and Dr. Karan designed a personalised plan for me. Three months in and I'm genuinely seeing regrowth —
+                  I'm emotional!</p>
+                <div class="testi-author-new">
+                  <div class="testi-avatar-new" style="background:linear-gradient(135deg,#ffb06a,#ff6a6a)">RV</div>
+                  <div class="testi-author-info">
+                    <strong>Rahul Verma</strong>
+                    <span>AI Scalp Analysis · Bangalore</span>
+                    <div class="testi-service-tag">RootRx Clinic</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Review 4 -->
+            <div class="testi-slide">
+              <div class="testi-card-new">
+                <div class="testi-quote-icon">❝</div>
+                <div class="testi-stars-new">★★★★</div>
+                <p class="testi-text">No more frizzy chaos. The keratin treatment combined with bond repair is
+                  absolutely elite. My hair looks like a studio filter in real life — I've had strangers stop me to ask
+                  what I use.</p>
+                <div class="testi-author-new">
+                  <div class="testi-avatar-new" style="background:linear-gradient(135deg,#ff6ab0,#ffb06a)">SM</div>
+                  <div class="testi-author-info">
+                    <strong>Sneha Mehta</strong>
+                    <span>Keratin + Bond Repair · Hyderabad</span>
+                    <div class="testi-service-tag">Keratin & Botox</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Review 5 -->
+            <div class="testi-slide">
+              <div class="testi-card-new">
+                <div class="testi-quote-icon">❝</div>
+                <div class="testi-stars-new">★★★★★</div>
+                <p class="testi-text">I walked in with years of heat damage and walked out with hair that actually feels
+                  alive. The bond repair ritual using Olaplex and K18 is pure magic. The Glam Bar is the only place I
+                  trust with my hair.</p>
+                <div class="testi-author-new">
+                  <div class="testi-avatar-new" style="background:linear-gradient(135deg,#6affb0,#6ab0ff)">PS</div>
+                  <div class="testi-author-info">
+                    <strong>Priya Sharma</strong>
+                    <span>Bond Repair Treatment · Chennai</span>
+                    <div class="testi-service-tag">Bond Repair</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Review 6 -->
+            <div class="testi-slide">
+              <div class="testi-card-new">
+                <div class="testi-quote-icon">❝</div>
+                <div class="testi-stars-new">★★★★★</div>
+                <p class="testi-text">The high fade + textured crop they gave me is exactly what I wanted but couldn't
+                  articulate. My barber couldn't do it for 3 years. The Glam Bar's men's stylists are in a completely
+                  different league.</p>
+                <div class="testi-author-new">
+                  <div class="testi-avatar-new" style="background:linear-gradient(135deg,#c77dff,#6ab0ff)">AM</div>
+                  <div class="testi-author-info">
+                    <strong>Arjun Malhotra</strong>
+                    <span>High Fade + Textured Crop · Pune</span>
+                    <div class="testi-service-tag">Men's Styling</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Review 7 -->
+            <div class="testi-slide">
+              <div class="testi-card-new">
+                <div class="testi-quote-icon">❝</div>
+                <div class="testi-stars-new">★★★★★</div>
+                <p class="testi-text">Booked a virtual consultation with Dr. Riya for my post-partum hair loss and it
+                  was the most thorough, caring consultation I've ever had. The follow-up plan actually worked. Forever
+                  grateful to The Glam Bar.</p>
+                <div class="testi-author-new">
+                  <div class="testi-avatar-new" style="background:linear-gradient(135deg,#ffb06a,#c77dff)">NR</div>
+                  <div class="testi-author-info">
+                    <strong>Nisha Rao</strong>
+                    <span>Virtual Consultation · Kolkata</span>
+                    <div class="testi-service-tag">RootRx Clinic</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Review 8 -->
+            <div class="testi-slide">
+              <div class="testi-card-new">
+                <div class="testi-quote-icon">❝</div>
+                <div class="testi-stars-new">★★★★★</div>
+                <p class="testi-text">Coquette waves for my wedding — absolute perfection. I had a vision and they
+                  exceeded it. The silk press was so smooth it lasted the entire reception without a single frizzy
+                  strand. 10/10 would recommend.</p>
+                <div class="testi-author-new">
+                  <div class="testi-avatar-new" style="background:linear-gradient(135deg,#ff6ab0,#6affb0)">DK</div>
+                  <div class="testi-author-info">
+                    <strong>Divya Krishnan</strong>
+                    <span>Bridal Styling · Bangalore</span>
+                    <div class="testi-service-tag">Styling & Glam</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+          </div><!-- end testi-track -->
+        </div><!-- end testi-track-wrap -->
+        <button class="testi-nav testi-next" id="testi-next" aria-label="Next review">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <path d="M9 18l6-6-6-6" />
+          </svg>
+        </button>
+      </div><!-- end testi-slider-outer -->
+
+      <!-- Dots -->
+      <div class="testi-dots" id="testi-dots"></div>
+
+      <!-- Rating Summary Bar -->
+      <div class="testi-rating-bar">
+        <div class="trb-score">
+          <span class="trb-number">4.9</span>
+          <div class="trb-stars">★★★★★</div>
+          <span class="trb-count">Based on 2,400+ reviews</span>
+        </div>
+        <div class="trb-platforms">
+          <div class="trb-platform"><span class="trb-p-name">Google</span><span class="trb-p-score">4.9 ★</span></div>
+          <div class="trb-platform"><span class="trb-p-name">Justdial</span><span class="trb-p-score">4.8 ★</span></div>
+          <div class="trb-platform"><span class="trb-p-name">Instagram</span><span class="trb-p-score">100K+ ❤️</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta-section section-pad">
+    <div class="cta-glow-1"></div>
+    <div class="cta-glow-2"></div>
+    <div class="container">
+      <div class="cta-inner">
+        <span class="section-tag">Ready?</span>
+        <h2 class="cta-title">Your Main Character<br /><span class="gradient-text">Era Starts Now.</span></h2>
+        <p class="cta-sub">Book a hair session or a RootRx consultation — your transformation is literally one click
+          away.</p>
+        <div class="cta-buttons">
+          <button class="btn-primary" onclick="openBookingModal()">Book a Style Session ✦</button>
+          <button class="btn-outline" onclick="openConsultModal()">🩺 Book RootRx Consult</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <span class="nav-logo">The Glam Bar<span class="logo-dot">.</span></span>
+          <p>Where luxury meets hair science — for those who refuse to settle for anything less than extraordinary.</p>
+          <div class="footer-insta-handle">
+            <a href="https://instagram.com/theglambar" target="_blank" rel="noopener" class="insta-handle-link"
+              aria-label="Follow us on Instagram">
+              <svg class="insta-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"
+                stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
+                <circle cx="12" cy="12" r="4" />
+                <circle cx="17.5" cy="6.5" r="0.5" fill="currentColor" />
+              </svg>
+              <span>@theglambar</span>
+            </a>
+          </div>
+          <div class="social-links">
+            <a href="https://instagram.com/theglambar" target="_blank" rel="noopener" class="social-link"
+              aria-label="Instagram">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+                stroke-linejoin="round" width="16" height="16">
+                <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
+                <circle cx="12" cy="12" r="4" />
+                <circle cx="17.5" cy="6.5" r="0.5" fill="currentColor" />
+              </svg>
+            </a>
+            <a href="#" class="social-link" aria-label="TikTok">🎵</a>
+            <a href="#" class="social-link" aria-label="YouTube">▶️</a>
+            <a href="#" class="social-link" aria-label="Pinterest">📌</a>
+          </div>
+        </div>
+        <div class="footer-links-group">
+          <h4>Studio</h4>
+          <a href="#services">Services</a>
+          <a href="#styles">Trending Styles</a>
+          <a href="prices.html">Price List</a>
+          <a href="#">Our Stylists</a>
+        </div>
+        <div class="footer-links-group">
+          <h4>RootRx Clinic</h4>
+          <a href="#rootrx">About RootRx</a>
+          <a href="#" onclick="openConsultModal();return false;">Book Consultation</a>
+          <a href="#">Meet the Doctors</a>
+          <a href="#">Scalp Analysis</a>
+        </div>
+        <div class="footer-links-group">
+          <h4>Connect</h4>
+          <a href="mailto:hello@theglambar.in">hello@theglambar.in</a>
+          <a href="tel:+919876543210">+91 98765 43210</a>
+          <a href="https://instagram.com/theglambar" target="_blank" rel="noopener" class="footer-insta-row">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+              stroke-linejoin="round" width="13" height="13">
+              <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
+              <circle cx="12" cy="12" r="4" />
+              <circle cx="17.5" cy="6.5" r="0.5" fill="currentColor" />
+            </svg>
+            @theglambar
+          </a>
+          <a href="#">Mumbai • Delhi • Bangalore • Kolkata • Hyderabad • Gurugram</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 The Glam Bar & RootRx Clinic. All rights reserved. Crafted with ✨ for those who demand the
+          best.</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- BOOKING MODAL -->
+  <div id="booking-modal" class="modal-overlay" onclick="closeModalOnBg(event,'booking-modal')">
+    <div class="modal-box">
+      <button class="modal-close" onclick="closeBookingModal()">✕</button>
+      <h2 class="modal-title">Book Your <span class="gradient-text">Session ✦</span></h2>
+      <p class="modal-sub">Fill in your vibe and we'll get you glowed up ASAP.</p>
+      <form class="modal-form" onsubmit="submitBooking(event)">
+        <div class="form-row">
+          <div class="form-group">
+            <label>Your Name</label>
+            <input type="text" id="book-name" placeholder="e.g. Aanya Kapoor" required />
+          </div>
+          <div class="form-group">
+            <label>Phone</label>
+            <input type="tel" id="book-phone" placeholder="+91 XXXXX XXXXX" required />
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Service</label>
+          <select id="book-service" required>
+            <option value="">Select a service</option>
+            <option>Precision Cut</option>
+            <option>Color &amp; Balayage</option>
+            <option>Keratin Treatment</option>
+            <option>Scalp Therapy</option>
+            <option>Bond Repair</option>
+            <option>Styling &amp; Glam</option>
+          </select>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Preferred Date</label>
+            <input type="date" id="book-date" required />
+          </div>
+          <div class="form-group">
+            <label>Time Slot</label>
+            <select id="book-time" required>
+              <option value="">Pick a slot</option>
+              <option>10:00 AM</option>
+              <option>12:00 PM</option>
+              <option>2:00 PM</option>
+              <option>4:00 PM</option>
+              <option>6:00 PM</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Inspo / Notes (optional)</label>
+          <textarea id="book-notes" placeholder="e.g. I want wolf cut vibes, seen on @..." rows="3"></textarea>
+        </div>
+        <button type="submit" class="btn-primary full-width">Confirm Booking ✦</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- CONSULT MODAL -->
+  <div id="consult-modal" class="modal-overlay" onclick="closeModalOnBg(event,'consult-modal')">
+    <div class="modal-box">
+      <button class="modal-close" onclick="closeConsultModal()">✕</button>
+      <div class="modal-brand-header">
+        <span class="rootrx-brand small">ROOT<span class="rootrx-rx">Rx</span></span>
+        <span>Clinic</span>
+      </div>
+      <h2 class="modal-title">Book Your <span class="gradient-text">Consultation 🩺</span></h2>
+      <p class="modal-sub">Our certified trichologists are ready to help. Choose your slot!</p>
+      <form class="modal-form" onsubmit="submitConsult(event)">
+        <div class="form-row">
+          <div class="form-group">
+            <label>Full Name</label>
+            <input type="text" id="consult-name" placeholder="Your name" required />
+          </div>
+          <div class="form-group">
+            <label>Age</label>
+            <input type="number" id="consult-age" placeholder="e.g. 24" min="10" max="99" required />
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Primary Concern</label>
+          <select id="consult-concern" required>
+            <option value="">What's your hair concern?</option>
+            <option>Hair Loss / Thinning</option>
+            <option>Dandruff / Scalp Issues</option>
+            <option>Alopecia</option>
+            <option>Hormonal Hair Fall</option>
+            <option>Post-partum Hair Loss</option>
+            <option>Damaged / Brittle Hair</option>
+            <option>General Hair Health Check</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Preferred Doctor</label>
+          <div class="doctor-select-grid">
+            <label class="doctor-radio">
+              <input type="radio" name="doctor" value="Dr. Riya Sharma" required />
+              <span>Dr. Riya Sharma<br /><small>MD Dermatology</small></span>
+            </label>
+            <label class="doctor-radio">
+              <input type="radio" name="doctor" value="Dr. Karan Mehta" />
+              <span>Dr. Karan Mehta<br /><small>Trichologist</small></span>
+            </label>
+            <label class="doctor-radio">
+              <input type="radio" name="doctor" value="Dr. Lara Kapoor" />
+              <span>Dr. Lara Kapoor<br /><small>Cosmetic Derm</small></span>
+            </label>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Mode</label>
+            <select id="consult-mode" required>
+              <option value="">Select mode</option>
+              <option>In-Clinic Visit</option>
+              <option>Virtual (Video Call)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Date</label>
+            <input type="date" id="consult-date" required />
+          </div>
+        </div>
+        <button type="submit" class="btn-primary full-width">Book Consultation ✦</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div id="toast" class="toast">
+    <span id="toast-text">🎉 Booking confirmed!</span>
+  </div>
+
+  <!-- BACK TO TOP -->
+  <button id="back-to-top" class="back-to-top" aria-label="Back to top">
+    <span class="btt-ring"></span>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"
+      stroke-linejoin="round">
+      <path d="M12 19V5M5 12l7-7 7 7" />
+    </svg>
+  </button>
+
+  <script src="script.js"></script>
+</body>
+
+</html>

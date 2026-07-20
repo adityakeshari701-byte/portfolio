@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Price List — The Glam Bar</title>
+  <meta name="description" content="Full price list for The Glam Bar — women's cuts, colour, treatments, men's grooming, and RootRx Clinic." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,400&family=Outfit:wght@300;400;600;700;900&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth;font-size:16px}
+    body{font-family:'Space Grotesk',sans-serif;background:#080812;color:#e8e4f0;overflow-x:hidden;min-height:100vh}
+    a{text-decoration:none;color:inherit}
+
+    body::before,body::after{content:'';position:fixed;border-radius:50%;filter:blur(120px);pointer-events:none;z-index:0}
+    body::before{width:500px;height:500px;background:rgba(199,125,255,0.07);top:-100px;left:-100px}
+    body::after{width:400px;height:400px;background:rgba(106,176,255,0.05);bottom:-60px;right:-60px}
+
+    .container{max-width:1100px;margin:0 auto;padding:0 clamp(16px,4vw,40px);position:relative;z-index:1}
+    .gradient-text{background:linear-gradient(135deg,#c77dff,#ff6ab0,#ffb06a);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+
+    /* NAVBAR */
+    .navbar{position:sticky;top:0;z-index:100;padding:18px 0;background:rgba(8,8,18,0.92);backdrop-filter:blur(20px);border-bottom:1px solid rgba(199,125,255,0.1)}
+    .nav-inner{max-width:1100px;margin:0 auto;padding:0 clamp(16px,4vw,40px);display:flex;align-items:center;justify-content:space-between}
+    .nav-logo{font-family:'Cormorant Garamond',serif;font-weight:700;font-size:clamp(1.1rem,2.5vw,1.5rem);font-style:italic;background:linear-gradient(135deg,#c77dff,#ff6ab0);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+    .nav-logo .dot{-webkit-text-fill-color:#ffb06a;color:#ffb06a;font-style:normal}
+    .nav-back{display:inline-flex;align-items:center;gap:7px;font-size:0.88rem;font-weight:500;color:rgba(232,228,240,0.6);border:1px solid rgba(255,255,255,0.1);padding:8px 16px;border-radius:50px;transition:border-color 0.2s,color 0.2s,background 0.2s}
+    .nav-back svg{width:14px;height:14px}
+    .nav-back:hover{border-color:rgba(199,125,255,0.4);color:#c77dff;background:rgba(199,125,255,0.07)}
+
+    /* PAGE HEADER */
+    .page-header{padding:clamp(52px,8vw,88px) 0 clamp(36px,5vw,52px);text-align:center}
+    .page-tag{display:inline-block;background:rgba(199,125,255,0.1);border:1px solid rgba(199,125,255,0.2);padding:5px 14px;border-radius:50px;font-size:0.73rem;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:#c77dff;margin-bottom:18px}
+    .page-title{font-family:'Cormorant Garamond',serif;font-weight:600;font-size:clamp(2.2rem,5vw,4rem);letter-spacing:-0.01em;line-height:1.08;margin-bottom:14px}
+    .page-sub{font-size:clamp(0.9rem,1.5vw,1.05rem);color:rgba(232,228,240,0.5);max-width:520px;margin:0 auto;line-height:1.7}
+
+    /* TABS */
+    .gender-nav{display:flex;justify-content:center;gap:10px;margin-bottom:clamp(36px,5vw,56px);flex-wrap:wrap}
+    .g-tab{display:inline-flex;align-items:center;gap:8px;padding:11px 26px;border-radius:50px;font-size:0.9rem;font-weight:600;border:1.5px solid rgba(255,255,255,0.12);color:rgba(232,228,240,0.55);cursor:pointer;transition:all 0.25s;background:none;font-family:'Space Grotesk',sans-serif}
+    .g-tab:hover{border-color:rgba(199,125,255,0.4);color:#e8e4f0;background:rgba(199,125,255,0.06)}
+    .g-tab.active{background:linear-gradient(135deg,#c77dff,#ff6ab0);border-color:transparent;color:#fff;box-shadow:0 0 24px rgba(199,125,255,0.35)}
+    .g-tab.men.active{background:linear-gradient(135deg,#6ab0ff,#6affb0);box-shadow:0 0 24px rgba(106,176,255,0.35)}
+    .g-tab.rootrx.active{background:linear-gradient(135deg,#ffb06a,#ff6ab0);box-shadow:0 0 24px rgba(255,176,106,0.35)}
+
+    /* PANELS */
+    .price-panel{display:none}
+    .price-panel.active{display:block}
+
+    /* NOTES */
+    .notes-bar{display:flex;align-items:flex-start;gap:12px;background:rgba(255,176,106,0.07);border:1px solid rgba(255,176,106,0.18);border-radius:14px;padding:14px 18px;margin-bottom:clamp(28px,4vw,44px);font-size:clamp(0.8rem,1.2vw,0.88rem);color:rgba(232,228,240,0.65);line-height:1.6}
+    .note-icon{font-size:1.1rem;flex-shrink:0;margin-top:1px}
+
+    /* CATEGORY */
+    .price-category{margin-bottom:clamp(36px,5vw,52px)}
+    .cat-header{display:flex;align-items:center;gap:14px;margin-bottom:18px;padding-bottom:14px;border-bottom:1px solid rgba(255,255,255,0.07)}
+    .cat-icon{font-size:1.55rem;flex-shrink:0}
+    .cat-title{font-family:'Outfit',sans-serif;font-weight:800;font-size:clamp(1rem,2vw,1.22rem)}
+    .cat-badge{margin-left:auto;flex-shrink:0;font-size:0.7rem;font-weight:700;padding:3px 10px;border-radius:50px;background:rgba(199,125,255,0.12);border:1px solid rgba(199,125,255,0.25);color:#c77dff;letter-spacing:0.04em;text-transform:uppercase}
+    .cat-badge.men{background:rgba(106,176,255,0.12);border-color:rgba(106,176,255,0.25);color:#6ab0ff}
+    .cat-badge.warm{background:rgba(255,176,106,0.12);border-color:rgba(255,176,106,0.25);color:#ffb06a}
+
+    /* TABLE */
+    .price-table{width:100%;border-collapse:collapse}
+    .price-table tr{border-bottom:1px solid rgba(255,255,255,0.05);transition:background 0.15s}
+    .price-table tbody tr:hover{background:rgba(255,255,255,0.025)}
+    .price-table td{padding:clamp(11px,2vw,15px) clamp(10px,2vw,16px);font-size:clamp(0.84rem,1.3vw,0.94rem);vertical-align:middle}
+    .item-name{font-weight:600;color:#e8e4f0}
+    .item-desc{font-size:clamp(0.75rem,1.1vw,0.81rem);color:rgba(232,228,240,0.42);display:block;margin-top:2px;font-weight:400}
+    .item-time{color:rgba(232,228,240,0.35);font-size:0.78rem;white-space:nowrap;text-align:center}
+    .item-price{font-family:'Outfit',sans-serif;font-weight:800;font-size:clamp(0.94rem,1.5vw,1.04rem);white-space:nowrap;text-align:right}
+    .price-women{color:#c77dff}
+    .price-men{color:#6ab0ff}
+    .price-warm{color:#ffb06a}
+
+    .popular-row{background:rgba(199,125,255,0.032)}
+    .popular-label{display:inline-block;font-size:0.64rem;font-weight:700;background:linear-gradient(135deg,#c77dff,#ff6ab0);color:#fff;padding:1px 7px;border-radius:50px;margin-left:8px;vertical-align:middle;letter-spacing:0.03em;text-transform:uppercase}
+    .popular-label.men-pop{background:linear-gradient(135deg,#6ab0ff,#6affb0)}
+
+    /* BUNDLE CARDS */
+    .price-card-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:clamp(12px,2vw,20px);margin-top:6px}
+    .price-card{background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.07);border-radius:16px;padding:clamp(16px,3vw,24px);transition:border-color 0.25s,transform 0.25s}
+    .price-card:hover{border-color:rgba(199,125,255,0.25);transform:translateY(-4px)}
+    .price-card.men-card:hover{border-color:rgba(106,176,255,0.25)}
+    .pc-name{font-weight:700;font-size:clamp(0.9rem,1.4vw,1rem);margin-bottom:4px}
+    .pc-desc{font-size:0.8rem;color:rgba(232,228,240,0.45);line-height:1.5;margin-bottom:14px}
+    .pc-footer{display:flex;align-items:center;justify-content:space-between;gap:8px}
+    .pc-time{font-size:0.75rem;color:rgba(232,228,240,0.35)}
+    .pc-price{font-family:'Outfit',sans-serif;font-weight:900;font-size:1.1rem}
+
+    /* DIVIDER */
+    .section-divider{height:1px;background:linear-gradient(90deg,transparent,rgba(199,125,255,0.18),transparent);margin:clamp(32px,5vw,52px) 0}
+
+    /* FOOTER */
+    .price-footer{border-top:1px solid rgba(255,255,255,0.06);padding:clamp(36px,5vw,52px) 0 28px;text-align:center;position:relative;z-index:1;margin-top:clamp(40px,6vw,72px)}
+    .pf-logo{font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:700;font-size:1.35rem;background:linear-gradient(135deg,#c77dff,#ff6ab0);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;display:inline-block;margin-bottom:10px}
+    .price-footer p{font-size:0.82rem;color:rgba(232,228,240,0.3);margin-bottom:20px}
+    .book-cta{display:inline-flex;align-items:center;gap:10px;padding:13px 30px;border-radius:50px;background:linear-gradient(135deg,#c77dff,#ff6ab0);color:#fff;font-weight:700;font-size:0.95rem;transition:transform 0.2s,box-shadow 0.2s;box-shadow:0 0 25px rgba(199,125,255,0.35);border:none;font-family:'Space Grotesk',sans-serif;cursor:pointer}
+    .book-cta:hover{transform:translateY(-3px);box-shadow:0 8px 32px rgba(199,125,255,0.5)}
+    .pf-copy{margin-top:24px;font-size:0.78rem;color:rgba(232,228,240,0.22)}
+
+    @media(max-width:640px){.item-time{display:none}}
+  </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo">The Glam Bar<span class="dot">.</span></a>
+    <a href="index.html" class="nav-back">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 5l-7 7 7 7"/></svg>
+      Back to Studio
+    </a>
+  </div>
+</nav>
+
+<!-- PAGE HEADER -->
+<header class="page-header">
+  <div class="container">
+    <span class="page-tag">Transparent Pricing</span>
+    <h1 class="page-title">Our <span class="gradient-text">Price List</span></h1>
+    <p class="page-sub">All services, all prices — clear, honest, no hidden surprises. Every service includes a complimentary consultation.</p>
+  </div>
+</header>
+
+<main>
+  <div class="container">
+
+    <!-- TABS -->
+    <div class="gender-nav">
+      <button class="g-tab active" data-panel="women">✦&nbsp; Women's Services</button>
+      <button class="g-tab men"   data-panel="men">⚡&nbsp; Men's Grooming</button>
+      <button class="g-tab rootrx" data-panel="rootrx">🩺&nbsp; RootRx Clinic</button>
+    </div>
+
+    <!-- DISCLAIMER -->
+    <div class="notes-bar">
+      <span class="note-icon">💡</span>
+      <span>Prices are starting prices and may vary based on hair length, density, and products used. A precise quote is always given before your service begins. All bookings include a complimentary scalp consultation.</span>
+    </div>
+
+    <!-- ══════════════ WOMEN'S ══════════════ -->
+    <div class="price-panel active" id="panel-women">
+
+      <!-- Cuts & Styling -->
+      <div class="price-category">
+        <div class="cat-header">
+          <span class="cat-icon">✂️</span>
+          <span class="cat-title">Cuts &amp; Styling</span>
+          <span class="cat-badge">Women's</span>
+        </div>
+        <table class="price-table"><tbody>
+          <tr class="popular-row">
+            <td><span class="item-name">Signature Haircut <span class="popular-label">Popular</span></span><span class="item-desc">Personalised cut with blow-dry finish and consultation</span></td>
+            <td class="item-time">⏱ 60 min</td>
+            <td class="item-price price-women">from ₹799</td>
+          </tr>
+          <tr>
+            <td><span class="item-name">Haircut + Head Massage</span><span class="item-desc">Cut with relaxing 15-min scalp massage and blow-dry</span></td>
+            <td class="item-time">⏱ 75 min</td>
+            <td class="item-price price-women">from ₹1,099</td>
+          </tr>
+          <tr>
+            <td><span class="item-name">Trim &amp; Shape</span><span class="item-desc">Dusting and reshaping of existing style, no blow-dry</span></td>
+            <td class="item-time">⏱ 30 min</td>
+            <td class="item-price price-women">from ₹449</td>
+          </tr>
+          <tr>
+            <td><span class="item-name">Blowout / Blow-dry</span><span class="item-desc">Volume blowout, silk blow-dry, or straight finish</span></td>
+            <td class="item-time">⏱ 45 min</td>
+            <td class="item-price price-women">from ₹599</td>
+          </tr>
+          <tr>
+            <td><span class="item-name">Silk Press</span><span class="item-desc">Flat iron on blow-dried hair for a glass-like smooth finish</span></td>
+            <td class="item-time">⏱ 60 min</td>
+            <td class="item-price price-women">from ₹899</td>
+          </tr>
+          <tr>
+            <td><span class="item-name">Curls &amp; Waves Styling</span><span class="item-desc">Wand curls, beach waves, or defined curls set</span></td>
+            <td class="item-time">⏱ 60 min</td>
+            <td class="item-price price-women">from ₹799</td>
+          </tr>
+          <tr class="popular-row">
+            <td><span class="item-name">Bridal &amp; Event Styling <span class="popular-label">Premium</span></span><span class="item-desc">Full styling for weddings, shoots &amp; receptions — includes trial</span></td>
+            <td class="item-time">⏱ 90–120 min</td>
+            <td class="item-price price-women">from ₹2,999</td>
+          </tr>
+        </tbody></table>
+      </div>
+
+      <div class="section-divider"></div>
+
+      <!-- Colour & Balayage -->
+      <div class="price-category">
+        <div class="cat-header">
+          <span class="cat-icon">🎨</span>
+          <span class="cat-title">Colour &amp; Balayage</span>
+          <span class="cat-badge">Women's</span>
+        </div>
+        <table class="price-table"><tbody>
+          <tr>
+            <td><span class="item-name">Full Head Global Colour</span><span class="item-desc">Single-process colour root to tip — all shades available</span></td>
+            <td class="item-time">⏱ 90 min</td>
+            <td class="item-price price-women">from ₹1,799</td>
+          </tr>
+          <tr>
+            <td><span class="item-name">Root Touch-Up</span><span class="item-desc">Re-colouring regrowth, colour-matched to your existing shade</span></td>
+            <td class="item-time">⏱ 60 min</td>
+            <td class="item-price price-women">from ₹999</td>
+          </tr>
+          <tr class="popular-row">
+            <td><span class="item-name">Balayage <span class="popular-label">Popular</span></span><span class="item-desc">Hand-painted lived-in colour — soft, sun-kissed dimension</span></td>
+            <td class="item-time">⏱ 2–3 hrs</td>
+            <td class="item-price price-women">from ₹2,999</td>
+          </tr>
+          <tr>
+            <td><span class="item-name">Ombre / Sombre</span><span class="item-desc">Seamless gradient from dark roots to lighter ends</span></td>
+            <td class="item-time">⏱ 2 hrs</td>
+            <td class="item-price price-women">from ₹2,499</td>
+          </tr>
+          <tr>
+            <td><span class="item-name">Highlights — Partial</span><span class="item-desc">Foil highlights on top sections and face frame</span></td>
+            <td class="item-time">⏱ 90 min</td>
+            <td class="item-price price-women">from ₹1,499</td>
+          </tr>
+          <tr>
+            <td><span class="item-name">Highlights — Full Head</span><span class="item-desc">Full foil highlights throughout all sections</span></td>
+            <td class="item-time">⏱ 2–2.5 hrs</td>
+            <td class="item-price price-women">from ₹2,499</td>
+          </tr>
+          <tr>
+            <td><span class="item-name">Fashion / Bold Colour</span><span class="item-desc">Vivid tones — pastels, pinks, blues, greens (bleach may apply)</span></td>
+            <td class="item-time">⏱ 3–4 hrs</td>
+            <td class="item-price price-women">from ₹3,999</td>
+          </tr>
+          <tr>
+            <td><span class="item-name">Glossing / Toning</span><span class="item-desc">In-salon gloss to neutralise brassiness or enhance shine</span></td>
+            <td class="item-time">⏱ 30 min</td>
+            <td class="item-price price-women">from ₹699</td>
+          </tr>
+          <tr class="popular-row">
+            <td><span class="item-name">Full Colour + Balayage Combo <span class="popular-label">Popular</span></span><span class="item-desc">Base colour with hand-painted balayage for maximum dimension</span></td>
+            <td class="item-time">⏱ 3–4 hrs</td>
+            <td class="item-price price-women">from ₹4,499</td>
+          </tr>
+        </tbody></table>
+      </div>
+
+      <div class="section-divider"></div>
+
+      <!-- Treatments & Repair -->
+      <div class="price-category">
+        <div class="cat-header">
+          <span class="cat-icon">✨</span>
+          <span class="cat-title">Treatments &amp; Repair</span>
+          <span class="cat-badge">Women's</span>
+        </div>
+        <table class="price-table"><tbody>
+          <tr class="popular-row">
+            <td><span class="item-name">Keratin Smoothing <span class="popular-label">Popular</span></span><span class="item-desc">Brazilian keratin — frizz-free, silky results lasting 3–5 months</span></td>
+            <td class="item-time">⏱ 2.5–3 hrs</td>
+            <td class="item-price price-women">from ₹3,999</td>
+          </tr>
+          <tr>
+            <td><span class="item-name">Hair Botox</span><span class="item-desc">Deep-filler treatment that reconstructs the hair shaft without chemicals</span></td>
+            <td class="item-time">⏱ 2–2.5 hrs</td>
+            <td class="item-price price-women">from ₹4,499</td>
+          </tr>
+          <tr>
+            <td><span class="item-name">Olaplex Bond Repair</span><span class="item-desc">Strengthens and rebuilds broken disulfide bonds from inside out</span></td>
+            <td class="item-time">⏱ 60 min</td>
+            <td class="item-price price-women">from ₹1,499</td>
+          </tr>
+          <tr>
+            <td><span class="item-name">K18 Molecular Repair</span><span class="item-desc">Biomimetic peptide treatment — reverses chemical &amp; heat damage</span></td>
+            <td class="item-time">⏱ 45 min</td>
+            <td class="item-price price-women">from ₹1,999</td>
+          </tr>
+          <tr>
+            <td><span class="item-name">Bond Repair Combo (Olaplex + K18)</span><span class="item-desc">The ultimate damage-reversal ritual — full reconstruction protocol</span></td>
+            <td class="item-time">⏱ 90 min</td>
+            <td class="item-price price-women">from ₹2,999</td>
+          </tr>
+          <tr>
+            <td><span class="item-name">Deep Conditioning Mask</span><span class="item-desc">Intensive hydration mask with steam for dry, brittle hair</span></td>
+            <td class="item-time">⏱ 45 min</td>
+            <td class="item-price price-women">from ₹799</td>
+          </tr>
+          <tr>
+            <td><span class="item-name">Protein Treatment</span><span class="item-desc">Strengthening protein infusion for over-processed or weak hair</span></td>
+            <td class="item-time">⏱ 60 min</td>
+            <td class="item-price price-women">from ₹999</td>
+          </tr>
+        </tbody></table>
+      </div>
+
+      <div class="section-divider"></div>
+
+      <!-- Scalp Care -->
+      <div class="price-category">
+        <div class="cat-header">
+          <span class="cat-icon">💆</span>
+          <span class="cat-title">Scalp Care &amp; Therapy</span>
+          <span class="cat-badge">Women's</span>
+        </div>
+        <table class="price-table"><tbody>
+          <tr>
+            <td><span class="item-name">Scalp Detox Cleanse</span><span class="item-desc">Scalp scrub and clarifying cleanse to remove product buildup</span></td>
+            <td class="item-time">⏱ 45 min</td>
+            <td class="item-price price-women">from ₹999</td>
+          </tr>
+          <tr class="popular-row">
+            <td><span class="item-name">Scalp Hydration Ritual <span class="popular-label">Popular</span></span><span class="item-desc">Serum infusion + massage for dry, flaky, or irritated scalp</span></td>
+            <td class="item-time">⏱ 60 min</td>
+            <td class="item-price price-women">from ₹1,299</td>
+          </tr>
+          <tr>
+            <td><span class="item-name">Anti-Dandruff Treatment</span><span class="item-desc">Medicated scalp treatment to combat dandruff and seborrhea</span></td>
+            <td class="item-time">⏱ 60 min</td>
+            <td class="item-price price-women">from ₹1,199</td>
+          </tr>
+          <tr>
+            <td><span class="item-name">Hair Growth Stimulation</span><span class="item-desc">Microneedling + growth serum scalp treatment for thinning areas</span></td>
+            <td class="item-time">⏱ 75 min</td>
+            <td class="item-price price-women">from ₹2,499</td>
+          </tr>
+          <tr>
+            <td><span class="item-name">Full Scalp + Hair Ritual</span><span class="item-desc">Detox + hydration + mask + blow-dry — the complete reset</span></td>
+            <td class="item-time">⏱ 2 hrs</td>
+            <td class="item-price price-women">from ₹2,999</td>
+          </tr>
+        </tbody></table>
+      </div>
+
+    </div><!-- end women panel -->
+
+    <!-- ══════════════ MEN'S ══════════════ -->
+    <div class="price-panel" id="panel-men">
+
+      <!-- Haircuts & Fades -->
+      <div class="price-category">
+        <div class="cat-header">
+          <span class="cat-icon">💈</span>
+          <span class="cat-title">Haircuts &amp; Fades</span>
+          <span class="cat-badge men">Men's</span>
+        </div>
+        <table class="price-table"><tbody>
+          <tr class="popular-row">
+            <td><span class="item-name">High Fade <span class="popular-label men-pop">Most Booked</span></span><span class="item-desc">Skin, taper, or drop fade — tight, clean, and sharp all around</span></td>
+            <td class="item-time">⏱ 45 min</td>
+            <td class="item-price price-men">₹699</td>
+          </tr>
+          <tr>
+            <td><span class="item-name">Mid Fade</span><span class="item-desc">Gradual fade from the temples — versatile and modern</span></td>
+            <td class="item-time">⏱ 45 min</td>
+            <td class="item-price price-men">₹649</td>
+          </tr>
+          <tr>
+            <td><span class="item-name">Low Fade / Taper</span><span class="item-desc">Subtle fade near the neckline — clean and classic</span></td>
+            <td class="item-time">⏱ 40 min</td>
+            <td class="item-price price-men">₹599</td>
+          </tr>
+          <tr class="popular-row">
+            <td><span class="item-name">Textured Crop <span class="popular-label men-pop">Trending</span></span><span class="item-desc">French crop or disconnected fade — low maintenance, high impact</span></td>
+            <td class="item-time">⏱ 50 min</td>
+            <td class="item-price price-men">₹799</td>
+          </tr>
+          <tr>
+            <td><span class="item-name">Undercut</span><span class="item-desc">Shaved sides with longer top — skin fade, hard part or slick back</span></td>
+            <td class="item-time">⏱ 50 min</td>
+            <td class="item-price price-men">₹849</td>
+          </tr>
+          <tr>
+            <td><span class="item-name">Modern Quiff</span><span class="item-desc">Volume-forward cut with taper — boardroom to rooftop ready</span></td>
+            <td class="item-time">⏱ 55 min</td>
+            <td class="item-price price-men">₹899</td>
+          </tr>
+          <tr>
+            <td><span class="item-name">Buzz Cut</span><span class="item-desc">Induction cut, crew cut, or shadow fade — minimal and sharp</span></td>
+            <td class="item-time">⏱ 25 min</td>
+            <td class="item-price price-men">₹499</td>
+          </tr>
+          <tr class="popular-row">
+            <td><span class="item-name">Slick Back <span class="popular-label men-pop">Premium</span></span><span class="item-desc">Old-money high-shine style — full cut, product, and finish</span></td>
+            <td class="item-time">⏱ 60 min</td>
+            <td class="item-price price-men">₹999</td>
+          </tr>
+          <tr>
+            <td><span class="item-name">Haircut + Wash + Blow-dry</span><span class="item-desc">Full service with professional finish and styling product</span></td>
+            <td class="item-time">⏱ 70 min</td>
+            <td class="item-price price-men">from ₹999</td>
+          </tr>
+        </tbody></table>
+      </div>
+
+      <div class="section-divider"></div>
+
+      <!-- Beard Services -->
+      <div class="price-category">
+        <div class="cat-header">
+          <span class="cat-icon">🪒</span>
+          <span class="cat-title">Beard Services</span>
+          <span class="cat-badge men">Men's</span>
+        </div>
+        <table class="price-table"><tbody>
+          <tr>
+            <td><span class="item-name">Beard Trim &amp; Shape</span><span class="item-desc">Scissor and clipper trim with edge-up and clean lines</span></td>
+            <td class="item-time">⏱ 25 min</td>
+            <td class="item-price price-men">₹299</td>
+          </tr>
+          <tr class="popular-row">
+            <td><span class="item-name">Hot Towel Shave <span class="popular-label men-pop">Classic</span></span><span class="item-desc">Straight razor shave with pre-shave oil and hot towel ritual</span></td>
+            <td class="item-time">⏱ 40 min</td>
+            <td class="item-price price-men">₹499</td>
+          </tr>
+          <tr>
+            <td><span class="item-name">Beard Colour</span><span class="item-desc">Natural shade grey coverage — ammonia-free formulas</span></td>
+            <td class="item-time">⏱ 35 min</td>
+            <td class="item-price price-men">₹399</td>
+          </tr>
+          <tr>
+            <td><span class="item-name">Beard Conditioning Treatment</span><span class="item-desc">Deep moisturising mask + beard oil for coarse or dry beard</span></td>
+            <td class="item-time">⏱ 30 min</td>
+            <td class="item-price price-men">₹349</td>
+          </tr>
+        </tbody></table>
+      </div>
+
+      <div class="section-divider"></div>
+
+      <!-- Hair Treatments -->
+      <div class="price-category">
+        <div class="cat-header">
+          <span class="cat-icon">🧴</span>
+          <span class="cat-title">Hair Treatments &amp; Colour</span>
+          <span class="cat-badge men">Men's</span>
+        </div>
+        <table class="price-table"><tbody>
+          <tr>
+            <td><span class="item-name">Hair Colour</span><span class="item-desc">Single colour application — natural or fashion shades</span></td>
+            <td class="item-time">⏱ 60 min</td>
+            <td class="item-price price-men">from ₹1,299</td>
+          </tr>
+          <tr>
+            <td><span class="item-name">Global Colour + Beard Colour</span><span class="item-desc">Matching hair and beard colour — natural grey coverage</span></td>
+            <td class="item-time">⏱ 80 min</td>
+            <td class="item-price price-men">from ₹1,599</td>
+          </tr>
+          <tr>
+            <td><span class="item-name">Keratin Smoothing (Men)</span><span class="item-desc">Frizz control and smoothing — ideal for curly/wavy hair</span></td>
+            <td class="item-time">⏱ 2 hrs</td>
+            <td class="item-price price-men">from ₹2,999</td>
+          </tr>
+          <tr>
+            <td><span class="item-name">Scalp Massage (Add-on)</span><span class="item-desc">Relaxing 20-min deep-pressure scalp massage — add to any service</span></td>
+            <td class="item-time">⏱ 20 min</td>
+            <td class="item-price price-men">₹299</td>
+          </tr>
+          <tr>
+            <td><span class="item-name">Anti-Dandruff Scalp Treatment</span><span class="item-desc">Medicated scalp treatment with steam — visible results in 2–3 sessions</span></td>
+            <td class="item-time">⏱ 50 min</td>
+            <td class="item-price price-men">from ₹999</td>
+          </tr>
+        </tbody></table>
+      </div>
+
+      <div class="section-divider"></div>
+
+      <!-- Grooming Bundles -->
+      <div class="price-category">
+        <div class="cat-header">
+          <span class="cat-icon">🎁</span>
+          <span class="cat-title">Grooming Bundles</span>
+          <span class="cat-badge warm">Best Value</span>
+        </div>
+        <div class="price-card-grid">
+          <div class="price-card men-card">
+            <div class="pc-name">The Classic</div>
+            <div class="pc-desc">Haircut + Beard Trim + Scalp Massage</div>
+            <div class="pc-footer"><span class="pc-time">⏱ 75 min</span><span class="pc-price price-men">₹899</span></div>
+          </div>
+          <div class="price-card men-card">
+            <div class="pc-name">The Executive</div>
+            <div class="pc-desc">Cut + Hot Towel Shave + Deep Conditioning + Blow-dry</div>
+            <div class="pc-footer"><span class="pc-time">⏱ 100 min</span><span class="pc-price price-men">₹1,299</span></div>
+          </div>
+          <div class="price-card men-card">
+            <div class="pc-name">All-Inclusive Bundle</div>
+            <div class="pc-desc">Cut + Beard + Scalp Massage + Styling — the full experience</div>
+            <div class="pc-footer">
+              <span class="pc-time">⏱ 120 min</span>
+              <span class="pc-price price-men">₹1,499 <small style="font-size:0.72rem;color:rgba(232,228,240,0.38);text-decoration:line-through;font-weight:400">₹2,499</small></span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- end men panel -->
+
+    <!-- ══════════════ ROOTRX ══════════════ -->
+    <div class="price-panel" id="panel-rootrx">
+
+      <!-- Consultations -->
+      <div class="price-category">
+        <div class="cat-header">
+          <span class="cat-icon">🩺</span>
+          <span class="cat-title">Medical Consultations</span>
+          <span class="cat-badge warm">RootRx Clinic</span>
+        </div>
+        <table class="price-table"><tbody>
+          <tr class="popular-row">
+            <td><span class="item-name">First Consultation <span class="popular-label" style="background:linear-gradient(135deg,#ffb06a,#ff6ab0)">Introductory</span></span><span class="item-desc">Initial assessment with certified dermatologist or trichologist — in-depth 30-min session</span></td>
+            <td class="item-time">⏱ 30 min</td>
+            <td class="item-price price-warm">₹499</td>
+          </tr>
+          <tr>
+            <td><span class="item-name">Follow-up Consultation</span><span class="item-desc">Review of treatment progress and plan adjustment</span></td>
+            <td class="item-time">⏱ 20 min</td>
+            <td class="item-price price-warm">₹299</td>
+          </tr>
+          <tr>
+            <td><span class="item-name">Virtual Consultation</span><span class="item-desc">Online video call with our doctors — available 7 days a week</span></td>
+            <td class="item-time">⏱ 25 min</td>
+            <td class="item-price price-warm">₹399</td>
+          </tr>
+          <tr>
+            <td><span class="item-name">Trichology Report</span><span class="item-desc">Detailed written hair &amp; scalp health report with data-driven insights</span></td>
+            <td class="item-time">⏱ —</td>
+            <td class="item-price price-warm">₹699</td>
+          </tr>
+        </tbody></table>
+      </div>
+
+      <div class="section-divider"></div>
+
+      <!-- Diagnostics -->
+      <div class="price-category">
+        <div class="cat-header">
+          <span class="cat-icon">🔬</span>
+          <span class="cat-title">Diagnostics &amp; Analysis</span>
+          <span class="cat-badge warm">RootRx Clinic</span>
+        </div>
+        <table class="price-table"><tbody>
+          <tr class="popular-row">
+            <td><span class="item-name">AI Scalp Analysis <span class="popular-label" style="background:linear-gradient(135deg,#ffb06a,#ff6ab0)">Signature</span></span><span class="item-desc">Advanced trichoscopy + AI diagnostics — precision scalp mapping with visual report</span></td>
+            <td class="item-time">⏱ 40 min</td>
+            <td class="item-price price-warm">₹1,499</td>
+          </tr>
+          <tr>
+            <td><span class="item-name">Hair Pull Test &amp; Density Analysis</span><span class="item-desc">Clinical assessment of shedding rate, breakage, and density zones</span></td>
+            <td class="item-time">⏱ 30 min</td>
+            <td class="item-price price-warm">₹799</td>
+          </tr>
+          <tr>
+            <td><span class="item-name">Full Diagnostic Package</span><span class="item-desc">AI Scalp Analysis + Hair Density + Consultation + Trichology Report</span></td>
+            <td class="item-time">⏱ 90 min</td>
+            <td class="item-price price-warm">₹2,499</td>
+          </tr>
+        </tbody></table>
+      </div>
+
+      <div class="section-divider"></div>
+
+      <!-- Clinical Treatments -->
+      <div class="price-category">
+        <div class="cat-header">
+          <span class="cat-icon">💊</span>
+          <span class="cat-title">Clinical Treatments</span>
+          <span class="cat-badge warm">RootRx Clinic</span>
+        </div>
+        <table class="price-table"><tbody>
+          <tr class="popular-row">
+            <td><span class="item-name">PRP Therapy — 1 Session <span class="popular-label" style="background:linear-gradient(135deg,#ffb06a,#ff6ab0)">Popular</span></span><span class="item-desc">Platelet-rich plasma injections to stimulate hair follicle regeneration</span></td>
+            <td class="item-time">⏱ 60 min</td>
+            <td class="item-price price-warm">from ₹4,999</td>
+          </tr>
+          <tr>
+            <td><span class="item-name">PRP Therapy — 3-Session Package</span><span class="item-desc">Recommended protocol — 3 sessions spaced 4 weeks apart</span></td>
+            <td class="item-time">⏱ 3 × 60 min</td>
+            <td class="item-price price-warm">from ₹12,999</td>
+          </tr>
+          <tr>
+            <td><span class="item-name">Mesotherapy</span><span class="item-desc">Micro-injections of growth factors, vitamins, and peptides into the scalp</span></td>
+            <td class="item-time">⏱ 45 min</td>
+            <td class="item-price price-warm">from ₹3,499</td>
+          </tr>
+          <tr>
+            <td><span class="item-name">Low-Level Laser Therapy (LLLT)</span><span class="item-desc">Non-invasive laser cap treatment for improved hair density</span></td>
+            <td class="item-time">⏱ 30 min</td>
+            <td class="item-price price-warm">from ₹2,999</td>
+          </tr>
+          <tr>
+            <td><span class="item-name">Personalised Rx Treatment Plan</span><span class="item-desc">Custom protocol including topicals, supplements &amp; in-clinic procedures</span></td>
+            <td class="item-time">⏱ —</td>
+            <td class="item-price price-warm">₹999</td>
+          </tr>
+        </tbody></table>
+      </div>
+
+    </div><!-- end rootrx panel -->
+
+  </div><!-- end container -->
+</main>
+
+<!-- FOOTER CTA -->
+<footer class="price-footer">
+  <div class="container">
+    <div class="pf-logo">The Glam Bar.</div>
+    <p>Ready to book? Your transformation is one click away.</p>
+    <a href="index.html" class="book-cta">Book a Session ✦</a>
+    <div class="pf-copy">© 2026 The Glam Bar &amp; RootRx Clinic. All rights reserved.</div>
+  </div>
+</footer>
+
+<script>
+  const tabs = document.querySelectorAll('.g-tab');
+  const panels = document.querySelectorAll('.price-panel');
+  tabs.forEach(tab => {
+    tab.addEventListener('click', () => {
+      tabs.forEach(t => t.classList.remove('active'));
+      panels.forEach(p => p.classList.remove('active'));
+      tab.classList.add('active');
+      document.getElementById('panel-' + tab.dataset.panel).classList.add('active');
+    });
+  });
+</script>
+</body>
+</html>
