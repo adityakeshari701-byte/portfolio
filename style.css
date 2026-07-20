@@ -301,7 +301,20 @@ textarea {
   font-weight: 700;
   font-size: 1rem;
 }
+/* Mobile responsive positioning for back-to-top */
+@media (max-width: 768px) {
+  .back-to-top {
+    right: 16px;
+    bottom: max(20px, env(safe-area-inset-bottom));
+  }
+}
 
+@media (max-width: 480px) {
+  .back-to-top {
+    right: 14px;
+    bottom: max(16px, env(safe-area-inset-bottom));
+  }
+}
 /* ============================================================
    HERO
    ============================================================ */
